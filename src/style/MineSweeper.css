@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: "Digital-Clock";
   src: url("../assets/DS-DIGIB.TTF");
@@ -252,7 +251,7 @@
 }
 
 .how-to-play-modal {
-  max-height: 100vh;
+  max-height: 100dvh;
   overflow-y: auto;
   width: 300px;
   color: white;
@@ -395,7 +394,6 @@
     display: flex;
     justify-content: center;
   }
-
 
   .minesweeper-widget {
     display: flex;
@@ -594,7 +592,7 @@
   }
 
   .how-to-play-modal {
-    max-height: 100vh;
+    max-height: 100dvh;
     overflow-y: auto;
     width: 300px;
     color: white;

@@ -126,6 +126,10 @@ export const SpotifyProvider = (props) => {
       .then((result) => result.json())
       .then((response) => {
         sessionStorage.removeItem("spotify_pkce_verifier");
+        if (!response.access_token) {
+          console.error("Spotify token request failed", response);
+          return;
+        }
         updateAuthToken(response.access_token);
         storeToken(SPOTIFY_REFRESH_TOKEN_STORAGE, response.refresh_token);
       });
@@ -148,7 +152,7 @@ export const SpotifyProvider = (props) => {
       .then((result) => result.json())
       .then((response) => {
         updateAuthToken(response.access_token);
-        storeToken(SPOTIFY_AUTH_TOKEN_STORAGE, response.refresh_token);
+        storeToken(SPOTIFY_REFRESH_TOKEN_STORAGE, response.refresh_token);
         return response.access_token;
       });
   };
@@ -309,7 +313,9 @@ export const SpotifyProvider = (props) => {
     token
   ) => {
     return fetch(
-      `https://api.spotify.com/v1/search?q=track:${track_name}%20artist:${artist_name}&type=track&limit=10`,
+      `https://api.spotify.com/v1/search?q=${encodeURIComponent(
+        `track:"${track_name}" artist:"${artist_name}"`
+      )}&type=track&limit=10`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -335,11 +341,12 @@ export const SpotifyProvider = (props) => {
     spotifyApiCall((token) => playFetch(trackid, token));
 
   const play = () => {
-    if (playerStateRef.current.paused) playerRef.current.togglePlay();
+    if (playerStateRef.current?.paused) playerRef.current.togglePlay();
   };
 
   const pause = () => {
-    if (!playerStateRef.current.paused) playerRef.current.togglePlay();
+    if (playerStateRef.current && !playerStateRef.current.paused)
+      playerRef.current.togglePlay();
   };
 
   const togglePlay = () => {

@@ -4,7 +4,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: calc(100vh - 19vw);
+  height: calc(100dvh - 19vw);
 }
 
 .song_player_play_row {
@@ -184,7 +184,7 @@
 
 @media only screen and (max-width: 600px) {
   .song_player_content {
-    height: calc(100vh - 50vw);
+    height: calc(100dvh - 50vw);
   }
 
   .song_player_play_row {

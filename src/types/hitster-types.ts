@@ -1,5 +1,5 @@
 import { GamePhase } from "Components/HitsterComponents/GamePhases";
-import { ReactNode } from "react";
+import { Dispatch, ReactNode, SetStateAction } from "react";
 
 export interface HitsterContextType {
   gameKey: number;
@@ -22,6 +22,7 @@ export interface HitsterContextType {
   lockedInGuess: any;
   setLockedInGuess: (g: any) => void;
   removeHitsterGuess: () => void;
+  pendingRemoval: string | null;
   setPendingRemoval: (p: string) => void;
   roundResult: RoundResult | null;
   startNewRound: () => void;
@@ -32,12 +33,24 @@ export interface HitsterContextType {
   isBuyingCard: boolean;
   setIsBuyingCard: (isBuying: boolean) => void;
   buyCard: (playerName: string) => void;
+  coinBonusAwarded: boolean;
+  awardCoinBonus: () => void;
+  lastAddedCard: AddedCard | null;
+  clearLastAddedCard: () => void;
+}
+
+export interface AddedCard {
+  track: HitsterTrack;
+  playerName: string;
+  id: number;
 }
 
 export interface PlaylistTrack {
   id: string;
   name: string;
   artists: string;
+  primaryArtist: string;
+  albumYear: string | null;
 }
 
 export interface PlaylistMetadata {
@@ -55,6 +68,7 @@ export interface Playlist {
 export interface HitsterPlayer {
   name: string;
   color: string;
+  coins: number;
   timeline: HitsterTrack[];
 }
 
@@ -103,17 +117,21 @@ export interface Indicator {
 
 export interface TimelineProps {
   player: HitsterPlayer;
+  readOnly?: boolean;
 }
 
 export interface IndicatorProps {
   index: number;
   indicator: Indicator;
+  indicators: Indicator[];
+  setIndicators: Dispatch<SetStateAction<Indicator[]>>;
 }
 
 export interface TimelineHeaderProps {
   color: string;
   player: string;
   numOfCards: number;
+  coins: number;
 }
 
 export interface RoundResult {
@@ -139,4 +157,5 @@ export interface CreatePlayer {
 export interface HitsterStorage {
   playedTracks: string[];
   gameOverview: GameOverview;
+  currentTrack?: HitsterTrack | null;
 }

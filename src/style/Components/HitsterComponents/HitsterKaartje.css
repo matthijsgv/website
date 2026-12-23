@@ -240,6 +240,28 @@
   height: calc(22vw * 0.7) !important;
 }
 
+/* Hidden while the flying copy travels down, then pops in. */
+.hitster_kaartje_outer.in_timeline.just_added {
+  animation: timeline-card-arrive 1.6s ease-out;
+}
+
+@keyframes timeline-card-arrive {
+  0%,
+  85% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  93% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 2vw 0.5vw rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .hitster_kaartje_revealed_text.in_timeline {
   transform: scale(0.7);
   height: calc(6vw * 0.7);
@@ -260,22 +282,83 @@
   text-align: center;
 }
 
-.hitster_kaartje_button {
-  height: 6vw;
-  width: 6vw;
-  border-radius: 50%;
+.kaartje_prompt {
+  width: 100%;
+  height: 100%;
   display: flex;
-  background-color: var(--speaker-main-color);
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: black;
-  font-size: 2.8vw;
-  outline: 0.3vw solid var(--speaker-main-darker);
-  border: 0.3vw solid var(--speaker-main-lighter);
+  gap: 0.9vw;
+  padding: 0 1vw;
+  text-align: center;
 }
 
-.hitster_kaartje_button_icon {
-  filter: drop-shadow(1px 1px 2px var(--speaker-main-darker));
+.kaartje_prompt_icon {
+  font-size: 2.6vw;
+  color: var(--hitster-neon);
+  filter: drop-shadow(0 0 0.6vw rgba(237, 51, 185, 0.6));
+}
+
+.kaartje_prompt_title {
+  font-size: 1.6vw;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+}
+
+.kaartje_prompt_description {
+  max-width: 16vw;
+  font-size: 1.05vw;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.kaartje_prompt_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8vw;
+  margin-top: 0.8vw;
+}
+
+.kaartje_action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5vw;
+  padding: 0.6vw 1.3vw;
+  border: 0.12vw solid var(--hitster-neon);
+  border-radius: 2vw;
+  font-family: inherit;
+  font-size: 1.15vw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kaartje_action.primary {
+  background-color: var(--hitster-neon);
+  color: white;
+  box-shadow: 0 0 0.8vw rgba(237, 51, 185, 0.55);
+}
+
+.kaartje_action.secondary {
+  background-color: transparent;
+  color: var(--hitster-neon);
+}
+
+.kaartje_action:hover {
+  transform: translateY(-0.1vw);
+  box-shadow: 0 0 1.2vw rgba(237, 51, 185, 0.75);
+}
+
+.kaartje_action:active {
+  transform: scale(0.96);
+}
+
+.kaartje_action:focus-visible {
+  outline: 0.15vw solid white;
+  outline-offset: 0.2vw;
 }
 
 .hitster_kaartje_hitster_content {
@@ -300,10 +383,6 @@
   color: var(--hitster-neon);
   font-size: 1.5vw;
   text-align: center;
-}
-
-.hitster_kaartje_button.small {
-  transform: scale(0.8);
 }
 
 .hitster_kaartje_remove_buttons {
@@ -371,6 +450,83 @@
   left: 10vw;
 }
 
+.hitster_kaartje_player_list_outer .hitster_kaartje_player_list {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.hitster_kaartje_player_list_outer > .kaartje_action {
+  align-self: center;
+  flex-shrink: 0;
+  margin-bottom: 0.5vw;
+}
+
+.hitster_kaartje_player_coins {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  color: #ffd670;
+}
+
+.hitster_kaartje_player_list_empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5vw;
+}
+
+.hitster_kaartje_outer.revealed {
+  cursor: pointer;
+}
+
+.kaartje_flip_container {
+  perspective: 150vw;
+}
+
+.kaartje_flip_inner {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: kaartje-flip 0.8s ease-in-out forwards;
+}
+
+.kaartje_flip_face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kaartje_flip_face.back {
+  pointer-events: none;
+}
+
+.kaartje_flip_face.front {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@keyframes kaartje-flip {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(90deg) scale(1.08);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaartje_flip_inner {
+    animation: none;
+    transform: rotateY(180deg);
+  }
+}
+
 .hitster_kaartje_buy_card_content {
   display: flex;
   flex-direction: column;
@@ -409,7 +565,6 @@
     font-size: 8vw;
     font-weight: 800;
   }
-
 
   .speaker_play_button_outer {
     padding: 2.5vw;
@@ -465,7 +620,6 @@
   }
 
   .speaker_play_button_inner2 {
-
     padding: 1.4vw;
     background-color: rgb(24, 24, 24);
     border-radius: 50%;
@@ -550,36 +704,65 @@
 
   .hitster_kaartje_revealed_text.title {
     font-size: 5vw;
-
   }
 
   .hitster_kaartje_outer.in_timeline {
-    width: calc(70vw * 0.60) !important;
-    height: calc(70vw * 0.60) !important;
+    width: calc(70vw * 0.6) !important;
+    height: calc(70vw * 0.6) !important;
   }
 
   .hitster_kaartje_revealed_text.in_timeline {
-    transform: scale(0.60);
-    height: calc(20vw * 0.60);
+    transform: scale(0.6);
+    height: calc(20vw * 0.6);
     width: 70vw;
   }
 
   .hitster_kaartje_locked_in_content {
-
     gap: 6vw;
     font-size: 4.5vw;
     font-weight: 400;
     text-align: center;
   }
 
-  .hitster_kaartje_button {
-    height: 17vw;
-    width: 17vw;
-    font-size: 6.5vw;
-    outline: 1vw solid var(--speaker-main-darker);
-    border: 1vw solid var(--speaker-main-lighter);
+  .kaartje_prompt {
+    gap: 3vw;
+    padding: 0 3vw;
   }
 
+  .kaartje_prompt_icon {
+    font-size: 8vw;
+    filter: drop-shadow(0 0 2vw rgba(237, 51, 185, 0.6));
+  }
+
+  .kaartje_prompt_title {
+    font-size: 5.2vw;
+  }
+
+  .kaartje_prompt_description {
+    max-width: 56vw;
+    font-size: 3.6vw;
+  }
+
+  .kaartje_prompt_actions {
+    gap: 3vw;
+    margin-top: 2vw;
+  }
+
+  .kaartje_action {
+    gap: 1.6vw;
+    padding: 2.2vw 4.5vw;
+    border-width: 0.4vw;
+    border-radius: 6vw;
+    font-size: 4vw;
+  }
+
+  .kaartje_action:hover {
+    transform: none;
+  }
+
+  .hitster_kaartje_player_list_outer > .kaartje_action {
+    margin-bottom: 2vw;
+  }
 
   .hitster_kaartje_hitster_content {
     gap: 4vw;
@@ -598,11 +781,6 @@
     text-align: center;
   }
 
-  .hitster_kaartje_button.small {
-    transform: scale(0.9);
-  }
-
-
   .hitster_kaartje_player_list_outer {
     font-size: 4.5vw;
     padding-top: 3vw;
@@ -614,7 +792,6 @@
     /* border: 1px solid white; */
     color: white;
     font-size: 5vw;
-
   }
 
   .hitster_kaartje_player_list::-webkit-scrollbar {
@@ -629,7 +806,6 @@
   }
 
   .hitster_kaartje_player {
-
     padding: 1vw 2vw;
     gap: 1vw;
     font-weight: 600;
@@ -643,14 +819,22 @@
     cursor: pointer;
   }
 
-.hitster_kaartje_buy_card_content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5vw;
-  color: var(--hitster-neon);
-  font-size: 4.3vw;
-  font-weight: 500;
-  text-align: center;
-}
+  .hitster_kaartje_player_coins {
+    gap: 1.5vw;
+  }
+
+  .hitster_kaartje_player_list_empty {
+    font-size: 4.5vw;
+  }
+
+  .hitster_kaartje_buy_card_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5vw;
+    color: var(--hitster-neon);
+    font-size: 4.3vw;
+    font-weight: 500;
+    text-align: center;
+  }
 }

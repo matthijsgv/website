@@ -7,6 +7,7 @@ import {
   TbCardsFilled,
 } from "react-icons/tb";
 import tinycolor from "tinycolor2";
+import { FaCoins } from "react-icons/fa";
 import { useHitsterContext } from "../../store/hitster-context";
 import { gamePhases, getGamePhaseIndex } from "./GamePhases";
 import {
@@ -41,11 +42,178 @@ const deactivateAllIndicators = (indicators: Indicator[]) => {
   return indicators.map((item) => ({ ...item, active: false }));
 };
 
+const TimelineIndicator = (props: IndicatorProps) => {
+  const hitsterCtx = useHitsterContext();
+  const { indicators, setIndicators } = props;
+
+  const hitsterGuess = hitsterCtx.hitsterGuesses.find(
+    (item) => item.guess.index === props.index,
+  );
+
+  const onClickIndicator = (index: number) => {
+    const currentGamePhaseIdx = getGamePhaseIndex(hitsterCtx.gamePhase);
+    const isBeforeLockedIn =
+      currentGamePhaseIdx < getGamePhaseIndex(gamePhases.LOCKED_IN);
+    const clickedIndicator = indicators[index];
+
+    if (isBeforeLockedIn) {
+      // Current guess is not yet locked in
+      if (clickedIndicator.active) {
+        setIndicators((prev) => deactivateAllIndicators(prev));
+        // No longer READY TO LOCK IN as no indicator is active
+        hitsterCtx.setGamePhase(gamePhases.PLAYING);
+      } else {
+        // Clicked indicator is inactive and therefore the current guess of the player
+        setIndicators((prev) =>
+          prev.map((item, i) => ({ ...item, active: i === index })),
+        );
+        hitsterCtx.setGamePhase(gamePhases.READY_TO_LOCK_IN);
+      }
+      return;
+    }
+
+    // Guess is already locked in
+    if (clickedIndicator.active) return;
+
+    if (hitsterCtx.gamePhase === gamePhases.LOCKED_IN) {
+      setIndicators((prev) =>
+        prev.map((item, i) => ({ ...item, active: i === index })),
+      );
+
+      const alreadyGuessed = hitsterCtx.hitsterGuesses.find(
+        (i) => i.guess.index === index,
+      );
+      if (alreadyGuessed) {
+        // Let the user remove it
+        hitsterCtx.setPendingRemoval(alreadyGuessed.player);
+        hitsterCtx.setGamePhase(gamePhases.REMOVING_HITSTER);
+      } else {
+        hitsterCtx.setGamePhase(gamePhases.TRYING_TO_HITSTER);
+        hitsterCtx.setCurrentPendingHitster({
+          index: index,
+          lowerBound: clickedIndicator.lowerBound,
+          upperBound: clickedIndicator.upperBound,
+        });
+      }
+    }
+  };
+
+  return (
+    <div className="indicator" onClick={() => onClickIndicator(props.index)}>
+      <TbTriangleInvertedFilled
+        // @ts-ignore
+        style={{
+          color:
+            hitsterCtx.lockedInGuess !== null
+              ? hitsterCtx.lockedInGuess.index === props.index
+                ? hitsterCtx.currentPlayer().color
+                : hitsterGuess
+                  ? hitsterGuess.color
+                  : "white"
+              : "white",
+        }}
+        className={`indicator_icon ${props.indicator.active ? "active" : ""}`}
+      />
+    </div>
+  );
+};
+
+const TimelineHeader = (props: TimelineHeaderProps) => {
+  const base = tinycolor(props.color);
+  const light = base.lighten(8).toString();
+  const dark = base.darken(14).toString();
+
+  return (
+    <div
+      className="timeline_header"
+      style={{
+        backgroundColor: props.color,
+        borderTopColor: light,
+        borderBottomColor: dark,
+      }}
+    >
+      <div className="timeline_header_side left">
+        <TbUserFilled className="timeline_header_icon" /> {props.player}
+      </div>
+
+      <div className="timeline_header_side right">
+        <span className="timeline_header_stat">
+          <FaCoins className="timeline_header_icon" /> {props.coins}
+        </span>
+        <span className="timeline_header_stat">
+          <TbCardsFilled className="timeline_header_icon" /> {props.numOfCards}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const TimelineMessageBar = () => {
+  const hitsterCtx = useHitsterContext();
+
+  const generateMessage = (): string => {
+    const result = hitsterCtx.roundResult;
+    if (result === null) return "";
+    let message = "";
+    if (result.playerCorrect) {
+      message +=
+        "Congrats " +
+        hitsterCtx.currentPlayer().name +
+        ", your guess was correct! The card will be added to your timeline. ";
+      if (result.hitstersCorrect.length > 0) {
+        if (result.hitstersCorrect.length > 1) {
+          message +=
+            result.hitstersCorrect[0] + " and " + result.hitstersCorrect[1];
+        } else {
+          message += result.hitstersCorrect[0];
+        }
+        message +=
+          ", you'll get your coin back as your guess was also correct. ";
+      }
+    } else {
+      message += "Wrong answer, " + hitsterCtx.currentPlayer().name + ". ";
+      if (result.hitstersCorrect.length > 0) {
+        message +=
+          result.hitstersCorrect[0] +
+          ", you succesfully stole this card. The card will be added to your timeline. ";
+        if (result.hitstersCorrect.length > 1) {
+          message +=
+            result.hitstersCorrect[1] +
+            " you will get your coin back, as you were also correct, but too slow. ";
+        }
+      } else {
+        message += "No one will get this card. ";
+      }
+    }
+
+    message += "Click the card to start the next round.";
+    return message;
+  };
+  const message = generateMessage();
+
+  const repeatedMessages = Array(20)
+    .fill(message)
+    .map((msg, i) => (
+      <div key={i}>
+        <span>{msg}</span>
+        <span>
+          +&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+
+        </span>
+      </div>
+    ));
+
+  return (
+    <div className="timeline_reveal_message_bar">
+      <div className="marquee">{repeatedMessages}</div>
+    </div>
+  );
+};
+
 const Timeline = (props: TimelineProps) => {
   const hitsterCtx = useHitsterContext();
 
   const [indicators, setIndicators] = useState(() =>
-    makeIndicatorArray(props.player.timeline)
+    makeIndicatorArray(props.player.timeline),
   );
 
   useEffect(() => {
@@ -58,202 +226,20 @@ const Timeline = (props: TimelineProps) => {
           upperBound: indicators[idx].upperBound,
         });
       }
-      setIndicators((prev) => {
-        return prev.map((i) => ({ ...i, active: false }));
-      });
+      setIndicators((prev) => deactivateAllIndicators(prev));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hitsterCtx.gamePhase]);
 
-  const Indicator = (props: IndicatorProps) => {
-    const hitsterGuess = hitsterCtx.hitsterGuesses.find(
-      (item) => item.guess.index === props.index
-    );
-
-    const onClickIndicator = (index: number) => {
-      const currentGamePhaseIdx = getGamePhaseIndex(hitsterCtx.gamePhase);
-      const isBeforeLockedIn =
-        currentGamePhaseIdx < getGamePhaseIndex(gamePhases.LOCKED_IN);
-      const clickedIndicator = indicators[index];
-
-      if (isBeforeLockedIn) {
-        // Current guess is not yet locked in
-        if (clickedIndicator.active) {
-          // Clicked indicator is active and needs to be deactivated
-
-          setIndicators((prevIndicators) => {
-            let temp = [...prevIndicators];
-            temp[index].active = false;
-            return temp;
-          });
-
-          // No longer READY TO LOCK IN as no indicator is active
-          hitsterCtx.setGamePhase(gamePhases.PLAYING);
-        } else {
-          // Clicked indicator is inactive and therefore the current guess of the player
-          setIndicators((prevIndicators) => {
-            let temp = [...prevIndicators];
-            temp = deactivateAllIndicators(temp);
-            temp[index].active = true;
-            return temp;
-          });
-          // Player is ready to lock in guess
-          hitsterCtx.setGamePhase(gamePhases.READY_TO_LOCK_IN);
-        }
-      } else {
-        // Guess is already locked in
-        if (clickedIndicator.active) {
-          // If clicked indicator is active, nothing happens
-          return;
-        }
-        if (hitsterCtx.gamePhase === gamePhases.LOCKED_IN) {
-          // Set current indicator active
-          setIndicators((prev) => {
-            let temp = [...prev];
-            temp = deactivateAllIndicators(temp);
-            temp[index] = { ...temp[index], active: true };
-            return temp;
-          });
-
-          // If the indicator is already guessed
-          const alreadyGuessed = hitsterCtx.hitsterGuesses.find((i) => {
-            return i.guess.index === index;
-          });
-          if (alreadyGuessed) {
-            // Let the user remove it
-            hitsterCtx.setPendingRemoval(alreadyGuessed.player);
-            hitsterCtx.setGamePhase(gamePhases.REMOVING_HITSTER);
-          } else {
-            hitsterCtx.setGamePhase(gamePhases.TRYING_TO_HITSTER);
-            hitsterCtx.setCurrentPendingHitster({
-              index: index,
-              lowerBound: clickedIndicator.lowerBound,
-              upperBound: clickedIndicator.upperBound,
-            });
-          }
-        }
-        return;
-      }
-    };
-
-    return (
-      <div
-        className="indicator"
-        onClick={() => {
-          onClickIndicator(props.index);
-        }}
-        // @ts-ignore
-      >
-        <TbTriangleInvertedFilled
-          // @ts-ignore
-          style={{
-            color:
-              hitsterCtx.lockedInGuess !== null
-                ? hitsterCtx.lockedInGuess.index === props.index
-                  ? hitsterCtx.currentPlayer().color
-                  : hitsterGuess
-                  ? hitsterGuess.color
-                  : "white"
-                : "white",
-          }}
-          className={`indicator_icon ${props.indicator.active ? "active" : ""}`}
-        />
-      </div>
-    );
-  };
-
-  const TimelineHeader = (props: TimelineHeaderProps) => {
-    const base = tinycolor(props.color);
-    const light = base.lighten(8).toString();
-    const dark = base.darken(14).toString();
-
-    return (
-      <div
-        className="timeline_header"
-        style={{
-          backgroundColor: props.color,
-          borderTopColor: light,
-          borderBottomColor: dark,
-        }}
-      >
-        <div className="timeline_header_side left">
-          <TbUserFilled className="timeline_header_icon" /> {props.player}
-        </div>
-
-        <div className="timeline_header_side right">
-          <TbCardsFilled className="timeline_header_icon" /> {props.numOfCards}
-        </div>
-      </div>
-    );
-  };
-
-  const TimelineMessageBar = () => {
-    const generateMessage = (): string => {
-      const result = hitsterCtx.roundResult;
-      if (result === null) return "";
-      let message = "";
-      if (result.playerCorrect) {
-        message +=
-          "Congrats " +
-          hitsterCtx.currentPlayer().name +
-          ", your guess was correct! The card will be added to your timeline. ";
-        if (result.hitstersCorrect.length > 0) {
-          if (result.hitstersCorrect.length > 1) {
-            message +=
-              result.hitstersCorrect[0] + " and " + result.hitstersCorrect[1];
-          } else {
-            message += result.hitstersCorrect[0];
-          }
-          message +=
-            ", you'll get your coin back as your guess was also correct. ";
-        }
-      } else {
-        message += "Wrong answer, " + hitsterCtx.currentPlayer().name + ". ";
-        if (result.hitstersCorrect.length > 0) {
-          message +=
-            result.hitstersCorrect[0] +
-            ", you succesfully stole this card. The card will be added to your timeline. ";
-          if (result.hitstersCorrect.length > 1) {
-            message +=
-              result.hitstersCorrect[1] +
-              " you will get your coin back, as you were also correct, but too slow. ";
-          }
-        } else {
-          message += "No one will get this card. ";
-        }
-      }
-
-      message += "Click the card to start the next round.";
-      return message;
-    };
-    const message = generateMessage();
-
-    const repeatedMessages = Array(20)
-      .fill(message)
-      .map((msg, i) => (
-        <div key={Math.random().toString()}>
-          <span key={Math.random().toString()} >{msg}</span>
-          <span key={Math.random().toString()}>
-            +&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+&nbsp;&nbsp;+
-          </span>
-      </div>
-      ));
-
-    return (
-      <div className="timeline_reveal_message_bar">
-        <div className="marquee">{repeatedMessages}</div>
-      </div>
-    );
-  };
-
   return (
-    <div className="timeline_outer">
+    <div className={`timeline_outer ${props.readOnly ? "read_only" : ""}`}>
       {hitsterCtx.gamePhase === gamePhases.REVEALED &&
         hitsterCtx.roundResult !== null && <TimelineMessageBar />}
       <TimelineHeader
         color={props.player.color}
         player={props.player.name}
         numOfCards={props.player.timeline.length}
+        coins={props.player.coins}
       />
       <div className="timeline_row">
         <div className="timeline_scrollable_content">
@@ -264,16 +250,23 @@ const Timeline = (props: TimelineProps) => {
                 : ""
             }`}
           >
-            {indicators.map((item, index) => {
-              return <Indicator key={Math.random().toString()} indicator={item} index={index} />;
-            })}
+            {indicators.map((item, index) => (
+              <TimelineIndicator
+                key={index}
+                indicator={item}
+                index={index}
+                indicators={indicators}
+                setIndicators={setIndicators}
+              />
+            ))}
           </div>
           <div className="card_row">
             {props.player.timeline.map((item) => {
               return (
                 <HitsterKaartje
-                  key={Math.random().toString()}
+                  key={item.id}
                   inTimeline={true}
+                  justAdded={hitsterCtx.lastAddedCard?.track.id === item.id}
                   revealed={true}
                   track={item}
                 />

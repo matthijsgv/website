@@ -55,6 +55,13 @@ const SpotifyLoginScreen = (props) => {
         <div
           className="spotify_login_button"
           onClick={async () => {
+            // The PKCE verifier lives in sessionStorage, which is per-origin.
+            const redirectOrigin = new URL(props.redirectUrl).origin;
+            if (window.location.origin !== redirectOrigin) {
+              window.location.replace(redirectOrigin + window.location.pathname);
+              return;
+            }
+
             const verifier = generateCodeVerifier();
             const challenge = await generateCodeChallenge(verifier);
             sessionStorage.setItem("spotify_pkce_verifier", verifier);

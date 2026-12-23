@@ -20,7 +20,7 @@ const HitsterCreatePlayer = (props: HitsterCreatePlayerProps) => {
     if (props.player.name === "") {
       inputRef.current?.focus();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -54,60 +54,61 @@ interface ColorPickerModalProps {
   onCloseModal: () => void;
 }
 
+interface ColorSquareProps {
+  color: string;
+  players: CreatePlayer[];
+  curPlayerIndex: number | null;
+  setCurColor: (col: string) => void;
+  setPlayers: React.Dispatch<React.SetStateAction<CreatePlayer[]>>;
+  onCloseModal: () => void;
+}
+
+const ColorSquare = (props: ColorSquareProps) => {
+  const { color, players, curPlayerIndex } = props;
+  const currentPlayerColor =
+    curPlayerIndex !== null ? players[curPlayerIndex].color : null;
+
+  const isUsedByAnotherPlayer = players.some(
+    (pl, idx) => idx !== curPlayerIndex && pl.color === color,
+  );
+
+  const isCurrentColor = color === currentPlayerColor;
+
+  const handleClick = () => {
+    if (isUsedByAnotherPlayer || isCurrentColor || curPlayerIndex === null)
+      return;
+
+    props.setPlayers((prev) => {
+      const temp = [...prev];
+      temp[curPlayerIndex] = {
+        ...temp[curPlayerIndex],
+        color,
+      };
+      return temp;
+    });
+
+    props.setCurColor(color);
+    props.onCloseModal();
+  };
+
+  return (
+    <div
+      className="color_square"
+      style={{
+        backgroundColor: color,
+        opacity: isUsedByAnotherPlayer && !isCurrentColor ? 0.2 : 1,
+        cursor:
+          isUsedByAnotherPlayer && !isCurrentColor ? "not-allowed" : "pointer",
+        border: isCurrentColor ? "3px solid white" : "none",
+        boxSizing: "border-box",
+      }}
+      onClick={handleClick}
+    />
+  );
+};
+
 const ColorPickerModal = (props: ColorPickerModalProps) => {
   const hitsterContext = useHitsterContext();
-
-  const ColorSquare = ({
-    color,
-    curColor,
-  }: {
-    color: string;
-    curColor: string | null;
-  }) => {
-    const { players, curPlayerIndex } = props;
-    const currentPlayerColor =
-      curPlayerIndex !== null ? players[curPlayerIndex].color : null;
-
-    const isUsedByAnotherPlayer = players.some(
-      (pl, idx) => idx !== curPlayerIndex && pl.color === color
-    );
-
-    const isCurrentColor = color === currentPlayerColor;
-
-    const handleClick = () => {
-      if (isUsedByAnotherPlayer || isCurrentColor || curPlayerIndex === null)
-        return;
-
-      props.setPlayers((prev) => {
-        const temp = [...prev];
-        temp[curPlayerIndex] = {
-          ...temp[curPlayerIndex],
-          color,
-        };
-        return temp;
-      });
-
-      props.setCurColor(color);
-      props.onCloseModal();
-    };
-
-    return (
-      <div
-        className="color_square"
-        style={{
-          backgroundColor: color,
-          opacity: isUsedByAnotherPlayer && !isCurrentColor ? 0.2 : 1,
-          cursor:
-            isUsedByAnotherPlayer && !isCurrentColor
-              ? "not-allowed"
-              : "pointer",
-          border: isCurrentColor ? "3px solid white" : "none",
-          boxSizing: "border-box",
-        }}
-        onClick={handleClick}
-      />
-    );
-  };
 
   return (
     <div className="color_picker_modal">
@@ -116,7 +117,15 @@ const ColorPickerModal = (props: ColorPickerModalProps) => {
         <div className="color_picker_title">Pick a color</div>
         <div className="color_squares_grid">
           {Object.values(hitsterContext.playerColors).map((col) => (
-            <ColorSquare key={col} color={col} curColor={props.curColor} />
+            <ColorSquare
+              key={col}
+              color={col}
+              players={props.players}
+              curPlayerIndex={props.curPlayerIndex}
+              setCurColor={props.setCurColor}
+              setPlayers={props.setPlayers}
+              onCloseModal={props.onCloseModal}
+            />
           ))}
         </div>
       </div>
@@ -143,6 +152,20 @@ const HitsterCreateGame = (props: HitsterCreateGameProps) => {
 
   const onCloseModal = () => {
     setColorPickerModalVisible(false);
+  };
+
+  const normalizedNames = players.map((p) => p.name.trim().toLowerCase());
+  const validationError = normalizedNames.some((name) => name === "")
+    ? "Every player needs a name"
+    : new Set(normalizedNames).size !== normalizedNames.length
+      ? "Player names must be unique"
+      : null;
+
+  const onStartGame = () => {
+    if (validationError) return;
+    hitsterContext.startGame(
+      players.map((p) => ({ ...p, name: p.name.trim() })),
+    );
   };
 
   return (
@@ -178,7 +201,7 @@ const HitsterCreateGame = (props: HitsterCreateGameProps) => {
               onClick={() => {
                 const usedColors = players.map((p) => p.color);
                 const availableColors = Object.values(
-                  hitsterContext.playerColors
+                  hitsterContext.playerColors,
                 ).filter((col) => !usedColors.includes(col));
                 const newColor = availableColors[0] || "#cccccc";
                 setPlayers((prev) => [...prev, { name: "", color: newColor }]);
@@ -190,8 +213,11 @@ const HitsterCreateGame = (props: HitsterCreateGameProps) => {
         </div>
         <div className="hitster_create_game_start_button_outer">
           <div
-            className="hitster_create_game_start_button_button"
-            onClick={() => hitsterContext.startGame(players)}
+            className={`hitster_create_game_start_button_button ${
+              validationError ? "disabled" : ""
+            }`}
+            onClick={onStartGame}
+            title={validationError ?? undefined}
           >
             Start game
           </div>

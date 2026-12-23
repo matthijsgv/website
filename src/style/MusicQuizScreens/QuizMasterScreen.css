@@ -1,10 +1,9 @@
 .quiz_master_outer {
   width: 100%;
-  height: calc(100vh - 12vw);
+  height: calc(100dvh - 12vw);
   display: flex;
   justify-content: center;
   align-items: center;
-  
 }
 .quiz-master-screen-inner {
   width: 30vw;
@@ -32,11 +31,10 @@
 @media only screen and (max-width: 600px) {
   .quiz_master_outer {
     width: 100%;
-    height: calc(100vh - 30vw);
+    height: calc(100dvh - 30vw);
     display: flex;
     justify-content: center;
     align-items: center;
-    
   }
   .quiz-master-screen-inner {
     width: 90vw;
