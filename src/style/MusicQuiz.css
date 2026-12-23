@@ -4,15 +4,13 @@
 
 .music-quiz {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: var(--spotify-black);
   font-family: "Open Sans";
 }
-
-
 
 @keyframes spin-animation {
   0% {
@@ -160,7 +158,7 @@
 @media only screen and (max-width: 400px) {
   .music-quiz {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;

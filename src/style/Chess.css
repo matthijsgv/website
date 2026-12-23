@@ -1,6 +1,6 @@
 .chess_outer {
   width: 100vw;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +17,7 @@
 }
 
 .chess_field {
-    position: relative;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,31 +82,31 @@
 }
 
 .chess_piece.selected {
-    background-color: green;
-    width: 3.2vw;
-    height: 3.2vw;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: green;
+  width: 3.2vw;
+  height: 3.2vw;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .chess_field_highlight {
-    position: absolute;
-    width: 2vw;
-    height: 2vw;
-    border-radius: 50%;
-    background-color: transparent;
+  position: absolute;
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  background-color: transparent;
 }
 
 .chess_field_highlight.selected {
-    background-color: rgb(7, 181, 4);
-    box-shadow: 0 0 0.75vw rgb(5, 225, 1);
+  background-color: rgb(7, 181, 4);
+  box-shadow: 0 0 0.75vw rgb(5, 225, 1);
 }
 
 .chess_field_highlight.possible {
-    height: 1.5vw;
-    width: 1.5vw;
-    background-color: rgb(203, 203, 203);
-    box-shadow: 0 0 0.2vw rgb(219, 219, 219);
+  height: 1.5vw;
+  width: 1.5vw;
+  background-color: rgb(203, 203, 203);
+  box-shadow: 0 0 0.2vw rgb(219, 219, 219);
 }

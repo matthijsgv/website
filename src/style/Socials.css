@@ -1,6 +1,6 @@
 .socials-outer {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow: auto;
   display: flex;
   justify-content: center;
@@ -34,7 +34,7 @@
 
 .socials-inner {
   width: 400px;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .socials-inner-inner {
@@ -255,11 +255,11 @@
 }
 
 [data="spotify"] {
-    background: linear-gradient(45deg, #1db954, #14ec60, #1db954);
+  background: linear-gradient(45deg, #1db954, #14ec60, #1db954);
 }
 
 [data="github"] {
-    background: linear-gradient(
+  background: linear-gradient(
     45deg,
     #4078c0,
     #6e5494,
@@ -271,13 +271,13 @@
 }
 
 [data="paypal"] {
-    background: linear-gradient(-120deg, #003087, #009cde, #012169);
+  background: linear-gradient(-120deg, #003087, #009cde, #012169);
 }
 
 @media only screen and (max-width: 400px) {
   .socials-inner {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .topbar-socials {
@@ -293,7 +293,7 @@
     color: white;
     border-bottom: 2px solid white;
   }
-  
+
   .back-icon-socials {
     position: absolute;
     left: 3vw;

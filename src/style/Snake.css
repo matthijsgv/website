@@ -6,7 +6,7 @@
 
 .snake-outer {
   width: 100vw;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,7 +48,7 @@
 
 .snake-inner {
   width: 600px;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -239,7 +239,7 @@
 @media only screen and (max-width: 600px) {
   .snake-outer {
     width: 100vw;
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;

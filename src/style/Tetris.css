@@ -4,7 +4,7 @@
 }
 
 .tetris_outer {
-  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -19,12 +19,12 @@
 }
 
 @keyframes text-slide-in {
-    0% {
-      margin-top: -50vw;
-    }
-    100% {
-       margin-top: -5vw;
-    }
+  0% {
+    margin-top: -50vw;
+  }
+  100% {
+    margin-top: -5vw;
+  }
 }
 
 .tetris_start_screen {
@@ -69,11 +69,11 @@
   text-align: center;
   width: 100%;
 }
-.tetris_start_screen .highscores{
+.tetris_start_screen .highscores {
   width: 10vw;
   margin-top: 1vw;
   border: 0.2vw solid white;
-} 
+}
 
 .tetris_start_screen .highscores div {
   width: 100%;
@@ -85,10 +85,10 @@
 }
 
 .tetris_start_screen .highscores div:nth-child(even) {
-  background-color: rgb(94, 136, 100) ;
+  background-color: rgb(94, 136, 100);
 }
 .tetris_start_screen .highscores div:nth-child(odd) {
-  background-color: rgb(133, 192, 141) ;
+  background-color: rgb(133, 192, 141);
 }
 
 .tetris_start_screen .play_button {
@@ -119,7 +119,7 @@
   align-items: center;
   font-weight: 1000;
   color: white;
-    text-shadow: red 0.1vw 0.1vw 0.3vw;
+  text-shadow: red 0.1vw 0.1vw 0.3vw;
   font-size: 2.5vw;
   background-color: rgba(97, 96, 96, 0.8);
   text-align: center;
@@ -127,17 +127,17 @@
 }
 
 @keyframes restart-appear {
-0% {
-  opacity: 0;
-  visibility: hidden;
-}
-50% {
-  opacity: 0;
-}
-    100% {
-      opacity: 1;
-      visibility: visible;
-    }
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 .tetris_gameover_screen .restart-button {
   position: absolute;
@@ -151,11 +151,11 @@
   align-items: center;
   font-size: 1vw;
   color: red;
-      text-shadow: rgb(255, 175, 175) 0.05vw 0.05vw 0.1vw;
-      background-color: white;
-      padding: 0.3vw;
-      visibility: hidden;
-      animation: restart-appear 4s forwards;
+  text-shadow: rgb(255, 175, 175) 0.05vw 0.05vw 0.1vw;
+  background-color: white;
+  padding: 0.3vw;
+  visibility: hidden;
+  animation: restart-appear 4s forwards;
 }
 
 .restart-icon {
@@ -175,7 +175,6 @@
   animation: text-slide-in 2s linear;
   margin-top: -5vw;
 }
-
 
 .tetris_screen {
   outline: 0.2vw solid white;
@@ -312,7 +311,7 @@
 
 .scores_title {
   font-weight: 500;
-    text-shadow: black 0px 0px 0.4vw;
+  text-shadow: black 0px 0px 0.4vw;
 }
 
 .scores_value {
@@ -321,7 +320,7 @@
   border: 1px solid white;
   font-weight: 100;
   font-size: 1.2vw;
-  width: 5.3vw
+  width: 5.3vw;
 }
 
 .tetris-row {
@@ -517,7 +516,6 @@
   padding-left: 0.2vw;
 }
 
-
 .pause_button {
   background-color: black;
   width: 2vw;
@@ -528,7 +526,7 @@
   color: white;
   align-items: center;
   justify-content: center;
-  box-shadow: 0px 0px 5px rgba(0,0,0,0.5);
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
   margin-top: 0.3vw;
 }
 
@@ -536,7 +534,6 @@
   * {
     --tetris-block-border-width: 1.2vw;
   }
-
 
   .tetris_screen {
     outline: 1vw solid white;
@@ -560,7 +557,6 @@
     width: 4vw;
     height: 4vw;
   }
-
 
   .new_block .pixel.filled[value="1"] {
     background-color: rgb(0, 240, 240);
@@ -640,7 +636,7 @@
     margin: 0.5vw;
     font-size: 4vw;
     border: 0.3vw solid white;
-    width: 18vw
+    width: 18vw;
   }
 
   .tetris-row {
@@ -653,11 +649,9 @@
     height: 5.5vw;
   }
 
-
   .tetris-row.filled .tetris_pixel {
     background-color: white !important;
   }
-
 
   .tetris-row.filled .tetris_pixel:nth-child(1) {
     background-color: rgb(115, 165, 122) !important;
@@ -833,182 +827,182 @@
     padding-left: 1vw;
   }
 
-    @keyframes text-slide-in {
-      0% {
-        margin-top: -200vw;
-      }
-  
-      100% {
-        margin-top: -20vw;
-      }
-    }
-  
-    .tetris_start_screen {
-      position: absolute;
-      height: 110vw;
-      width: 55vw;
-      background-color: rgb(115, 165, 122);
-      display: flex;
-      font-family: var(--tetris-font);
-      flex-direction: column;
-      align-items: center;
-      padding: 5vw 0;
-      color: white;
-      font-size: 5vw;
-      text-shadow: black 0px 0px 0.5vw;
-    }
-  
-    @keyframes pulsing-message {
-      0% {
-        opacity: 0;
-      }
-  
-      25% {
-        opacity: 1;
-      }
-  
-      75% {
-        opacity: 1;
-      }
-  
-      100% {
-        opacity: 0;
-      }
-    }
-  
-    .congratulation_message {
-      position: absolute;
-      top: 4vw;
-      font-size: 3.5vw;
-      color: rgb(0, 255, 0);
-      text-shadow: black 0px 0px 0.1vw;
-      animation: pulsing-message 2s infinite;
-      text-align: center;
-      width: 100%;
-    }
-  
-    .tetris_start_screen .highscores {
-      width: 45vw;
-      margin-top: 3vw;
-      border: 0.5vw solid white;
-    }
-  
-    .tetris_start_screen .highscores div {
-      width: 100%;
-      height: 10vw;
-      display: flex;
-      align-items: center;
-      font-size: 5vw;
-      padding: 0 4vw;
-    }
-  
-    .tetris_start_screen .highscores div:nth-child(even) {
-      background-color: rgb(94, 136, 100);
-    }
-  
-    .tetris_start_screen .highscores div:nth-child(odd) {
-      background-color: rgb(133, 192, 141);
-    }
-  
-    .tetris_start_screen .play_button {
-      margin-top: 15vw;
-      background-color: rgb(17, 201, 17);
-      width: 35vw;
-      height: 15vw;
-      border-radius: 4vw;
-      border: 1vw solid rgb(20, 110, 20);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: 1000;
-      font-size: 7vw;
-      text-shadow: rgb(20, 110, 20) 0px 0px 1vw;
-      box-shadow: 0px 0px 2vw rgb(20, 110, 20);
-    }
-  
-    .tetris_gameover_screen {
-      font-family: var(--tetris-font);
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 110vw;
-      width: 55vw;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: 1000;
-      color: white;
-      text-shadow: red 0.5vw 0.5vw 2vw;
-      font-size: 10vw;
-      background-color: rgba(97, 96, 96, 0.8);
-      text-align: center;
-      overflow: hidden;
-    }
-  
-    @keyframes restart-appear {
-      0% {
-        opacity: 0;
-        visibility: hidden;
-      }
-  
-      50% {
-        opacity: 0;
-      }
-  
-      100% {
-        opacity: 1;
-        visibility: visible;
-      }
-    }
-  
-    .tetris_gameover_screen .restart-button {
-      position: absolute;
-      width: 30vw;
-      top: 70vw;
-      border: 0.5vw solid red;
-      border-radius: 5vw;
-      display: flex;
-      flex-direction: row;
-      justify-content: space-evenly;
-      align-items: center;
-      font-size: 3.5vw;
-      color: red;
-      text-shadow: rgb(255, 175, 175) 0.05vw 0.05vw 0.5vw;
-      background-color: white;
-      padding: 1vw;
-      visibility: hidden;
-      animation: restart-appear 4s forwards;
-    }
-  
-    .restart-icon {
-      background-color: red;
-      width: 5vw;
-      height: 5vw;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 50%;
-      font-size: 4vw;
-    }
-  
-    .tetris-gameover-slide-in {
-      position: absolute;
-      animation: text-slide-in 2s linear;
-      margin-top: -20vw;
+  @keyframes text-slide-in {
+    0% {
+      margin-top: -200vw;
     }
 
-        .pause_button {
-          background-color: black;
-          width: 5vw;
-          height: 5vw;
-          border-radius: 50%;
-          display: flex;
-          font-size: 5vw;
-          color: white;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0px 0px 1.4vw rgba(0, 0, 0, 0.5);
-          margin-top: 0.3vw;
-        }
+    100% {
+      margin-top: -20vw;
+    }
+  }
+
+  .tetris_start_screen {
+    position: absolute;
+    height: 110vw;
+    width: 55vw;
+    background-color: rgb(115, 165, 122);
+    display: flex;
+    font-family: var(--tetris-font);
+    flex-direction: column;
+    align-items: center;
+    padding: 5vw 0;
+    color: white;
+    font-size: 5vw;
+    text-shadow: black 0px 0px 0.5vw;
+  }
+
+  @keyframes pulsing-message {
+    0% {
+      opacity: 0;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    75% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .congratulation_message {
+    position: absolute;
+    top: 4vw;
+    font-size: 3.5vw;
+    color: rgb(0, 255, 0);
+    text-shadow: black 0px 0px 0.1vw;
+    animation: pulsing-message 2s infinite;
+    text-align: center;
+    width: 100%;
+  }
+
+  .tetris_start_screen .highscores {
+    width: 45vw;
+    margin-top: 3vw;
+    border: 0.5vw solid white;
+  }
+
+  .tetris_start_screen .highscores div {
+    width: 100%;
+    height: 10vw;
+    display: flex;
+    align-items: center;
+    font-size: 5vw;
+    padding: 0 4vw;
+  }
+
+  .tetris_start_screen .highscores div:nth-child(even) {
+    background-color: rgb(94, 136, 100);
+  }
+
+  .tetris_start_screen .highscores div:nth-child(odd) {
+    background-color: rgb(133, 192, 141);
+  }
+
+  .tetris_start_screen .play_button {
+    margin-top: 15vw;
+    background-color: rgb(17, 201, 17);
+    width: 35vw;
+    height: 15vw;
+    border-radius: 4vw;
+    border: 1vw solid rgb(20, 110, 20);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 1000;
+    font-size: 7vw;
+    text-shadow: rgb(20, 110, 20) 0px 0px 1vw;
+    box-shadow: 0px 0px 2vw rgb(20, 110, 20);
+  }
+
+  .tetris_gameover_screen {
+    font-family: var(--tetris-font);
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 110vw;
+    width: 55vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 1000;
+    color: white;
+    text-shadow: red 0.5vw 0.5vw 2vw;
+    font-size: 10vw;
+    background-color: rgba(97, 96, 96, 0.8);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  @keyframes restart-appear {
+    0% {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    50% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .tetris_gameover_screen .restart-button {
+    position: absolute;
+    width: 30vw;
+    top: 70vw;
+    border: 0.5vw solid red;
+    border-radius: 5vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 3.5vw;
+    color: red;
+    text-shadow: rgb(255, 175, 175) 0.05vw 0.05vw 0.5vw;
+    background-color: white;
+    padding: 1vw;
+    visibility: hidden;
+    animation: restart-appear 4s forwards;
+  }
+
+  .restart-icon {
+    background-color: red;
+    width: 5vw;
+    height: 5vw;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 4vw;
+  }
+
+  .tetris-gameover-slide-in {
+    position: absolute;
+    animation: text-slide-in 2s linear;
+    margin-top: -20vw;
+  }
+
+  .pause_button {
+    background-color: black;
+    width: 5vw;
+    height: 5vw;
+    border-radius: 50%;
+    display: flex;
+    font-size: 5vw;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 1.4vw rgba(0, 0, 0, 0.5);
+    margin-top: 0.3vw;
+  }
 }

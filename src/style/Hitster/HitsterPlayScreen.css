@@ -1,14 +1,20 @@
 .hitster_play_screen_outer {
   width: 100vw;
-  min-height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
+.hitster_play_screen_outer .timeline_outer {
+  flex-shrink: 0;
+}
+
+/* Takes whatever height is left between scoreboard and timeline. */
 .hitster_play_screen_new_card {
   position: relative;
-  min-height: calc(100vh - 30vw);
+  flex: 1;
+  min-height: 0;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -211,7 +217,7 @@
 }
 
 .hitster_card_fly {
-  --fly-distance: calc((100dvh - 30vw) / 2 + 10vw);
+  --fly-distance: calc((100dvh - 29vw) / 2 + 8vw);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -264,7 +270,7 @@
 
 @media only screen and (max-width: 600px) {
   .hitster_card_fly {
-    --fly-distance: calc((100dvh - 85vw) / 2 + 30vw);
+    --fly-distance: calc((100dvh - 81vw) / 2 + 25vw);
     gap: 3vw;
   }
 
@@ -324,7 +330,6 @@
 
   .hitster_play_screen_new_card {
     position: relative;
-    min-height: calc(100vh - 85vw);
     width: 100%;
     display: flex;
     justify-content: center;
