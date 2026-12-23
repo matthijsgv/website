@@ -17,7 +17,9 @@ const MatthijsleWidget = (props) => {
               <div className="matthijsle-title-tile green">L</div>
               <div className="matthijsle-title-tile">E</div>
             </div>
-            <div className="matthijsle-subtitle">Daily mode</div>
+            <div className="matthijsle-subtitle">
+              {props.mode === "unlimited" ? "Unlimited mode" : "Daily mode"}
+            </div>
     </GamesWidget>
 };
 

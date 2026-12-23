@@ -83,7 +83,9 @@
   font-weight: 600;
   white-space: nowrap;
   opacity: 0.75;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .hitster_scoreboard_player.current {

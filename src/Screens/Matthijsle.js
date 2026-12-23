@@ -2,7 +2,7 @@ import React from 'react';
 import "../style/Matthijsle.css";
 import { FiDelete } from "react-icons/fi";
 import { useEffect, useState } from "react";
-import { wordlist } from "../wordlist";
+import { wordlist, answers } from "../wordlist";
 
 import { RiBarChart2Fill } from "react-icons/ri";
 import Modal from "../UI/Modal";
@@ -43,8 +43,8 @@ const Matthijsle = (props) => {
   const [keyboardActive, setKeyboardActive] = useState(true);
   const [word, setWord] = useState(
     mode === "daily"
-      ? wordlist[dayOffset % wordlist.length]
-      : wordlist[Math.floor(Math.random() * wordlist.length)]
+      ? answers[dayOffset % answers.length]
+      : answers[Math.floor(Math.random() * answers.length)]
   );
 
   const [scoreVisible, setScoreVisible] = useState(false);
